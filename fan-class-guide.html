@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Laurel Studio — Korean Fan Making Class</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg: #F4F1EC;
+  --dark: #1C1917;
+  --card: #FFFFFF;
+  --border: #E5DDD5;
+  --green: #4A7C59;
+  --green-bg: #EBF4EE;
+  --gold: #C9A84C;
+  --gold-bg: #FEF9E4;
+  --cream: #FAF8F4;
+  --mid: #7A726A;
+  --ink: #2C2520;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header */
+.hero {
+  background: var(--dark);
+  padding: 40px 24px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 140px; height: 140px;
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 50%;
+}
+.hero-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: #F4F1EC;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.hero-logo em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 10px;
+  color: #9A9088;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #F4F1EC;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.hero-title span { color: var(--gold); }
+.hero-desc {
+  font-size: 12px;
+  color: #B4B0A8;
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.fan-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+  animation: gentle-float 3s ease-in-out infinite;
+}
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+/* Step cards */
+.steps-container { padding: 20px 16px 40px; }
+.step-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  position: relative;
+  animation: fade-up 0.5s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.step-card:nth-child(1) { animation-delay: 0.1s; }
+.step-card:nth-child(2) { animation-delay: 0.15s; }
+.step-card:nth-child(3) { animation-delay: 0.2s; }
+.step-card:nth-child(4) { animation-delay: 0.25s; }
+.step-card:nth-child(5) { animation-delay: 0.3s; }
+.step-card:nth-child(6) { animation-delay: 0.35s; }
+.step-card:nth-child(7) { animation-delay: 0.4s; }
+.step-card:nth-child(8) { animation-delay: 0.45s; }
+
+@keyframes fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px 12px;
+}
+.step-num {
+  width: 36px; height: 36px;
+  background: var(--dark);
+  color: var(--gold);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.step-titles { flex: 1; }
+.step-title-en {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+}
+.step-title-ko {
+  font-size: 11px;
+  color: var(--mid);
+  margin-top: 2px;
+}
+.step-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.step-body {
+  padding: 0 18px 16px;
+}
+.step-desc {
+  font-size: 13px;
+  color: #5A544E;
+  line-height: 1.7;
+}
+.step-tip {
+  margin-top: 10px;
+  background: var(--gold-bg);
+  border: 1px solid #F0D98A;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: #8A6500;
+  line-height: 1.5;
+}
+.step-tip::before {
+  content: '💡 ';
+}
+.step-photo-tip {
+  margin-top: 10px;
+  background: var(--green-bg);
+  border: 1px solid #B0D4BC;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--green);
+  line-height: 1.5;
+}
+.step-photo-tip::before {
+  content: '📸 ';
+}
+
+/* Divider */
+.step-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 24px;
+  margin-bottom: 14px;
+}
+.step-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.step-divider-dot {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+/* Footer */
+.footer {
+  background: var(--dark);
+  padding: 24px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: #F4F1EC;
+  margin-bottom: 8px;
+}
+.footer-logo em { color: var(--gold); font-style: italic; }
+.footer-info {
+  font-size: 11px;
+  color: #9A9088;
+  line-height: 1.8;
+}
+.footer-info a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* Duration badge */
+.duration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--mid);
+}
+.duration-badge strong {
+  color: var(--dark);
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-logo">Laurel <em>Studio</em></div>
+  <div class="hero-sub">Hongdae · Seoul</div>
+  <span class="fan-icon">🪭</span>
+  <div class="hero-title">Korean Fan <span>Making Class</span></div>
+  <div class="hero-desc">
+    Create your own traditional Korean fan with your name written in beautiful Korean calligraphy. A unique souvenir you make with your own hands.
+  </div>
+  <div class="duration-badge">
+    🕐 Duration: <strong>approx. 50 min (within 1 hour)</strong>
+  </div>
+</div>
+
+<!-- Steps -->
+<div class="steps-container">
+
+  <!-- Step 1 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-titles">
+        <div class="step-title-en">Your Korean Name</div>
+        <div class="step-title-ko">한글 이름 만들기</div>
+      </div>
+      <div class="step-icon">🇰🇷</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        We'll translate your name into beautiful Korean characters (Hangul). Your therapist will explain the meaning and pronunciation of each syllable — a name that's uniquely yours in Korean.
+      </div>
+      <div class="step-tip">
+        Korean characters are phonetic, so your name will sound similar to the original but written in Hangul!
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-titles">
+        <div class="step-title-en">Brush Calligraphy Practice</div>
+        <div class="step-title-ko">붓글씨 연습</div>
+      </div>
+      <div class="step-icon">🖌️</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Practice writing your Korean name with a traditional calligraphy brush. Take your time — feel the brush, the ink, and the flow of each stroke. Your therapist will guide you through the correct stroke order.
+      </div>
+      <div class="step-tip">
+        Don't worry about being perfect — the beauty of brush calligraphy is in its natural, handmade character!
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-titles">
+        <div class="step-title-en">Design Your Fan — Sketch First</div>
+        <div class="step-title-ko">부채 디자인 연습</div>
+      </div>
+      <div class="step-icon">✏️</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Before touching the fan, sketch your design on a practice sheet. Plan where your drawing and name will go. Try out ideas — flowers, mountains, waves, animals, or abstract patterns — whatever inspires you.
+      </div>
+      <div class="step-tip">
+        Popular Korean motifs: plum blossoms (매화), cranes (학), mountains (산), the moon (달), and lotus flowers (연꽃)
+      </div>
+    </div>
+  </div>
+
+  <div class="step-divider">
+    <div class="step-divider-line"></div>
+    <div class="step-divider-dot"></div>
+    <div class="step-divider-line"></div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div class="step-titles">
+        <div class="step-title-en">Paint Your Fan</div>
+        <div class="step-title-ko">부채에 그림 그리기</div>
+      </div>
+      <div class="step-icon">🎨</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Now it's time for the real thing! Using your practice sketch as a guide, paint your design directly onto the fan. Take your time — there's no rush. Use the brush, ink, and colors to bring your vision to life.
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <div class="step-titles">
+        <div class="step-title-en">Write Your Name on the Fan</div>
+        <div class="step-title-ko">부채에 이름 쓰기</div>
+      </div>
+      <div class="step-icon">✍️</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        The moment that makes it truly yours — write your Korean name on the fan in brush calligraphy. This is what makes your fan a one-of-a-kind piece that no one else in the world will have.
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <div class="step-titles">
+        <div class="step-title-en">Decorate & Finish</div>
+        <div class="step-title-ko">장식 & 꾸미기</div>
+      </div>
+      <div class="step-icon">✨</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Choose from our selection of traditional Korean decorations — tassels, ribbons, stickers, and ornamental pieces — to add the finishing touches to your fan. Make it as elegant or playful as you like!
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 7 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">7</div>
+      <div class="step-titles">
+        <div class="step-title-en">Photo Time!</div>
+        <div class="step-title-ko">완성 사진 촬영</div>
+      </div>
+      <div class="step-icon">📸</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Show off your masterpiece! We'll take photos of you with your completed fan. Hold it up, pose with it — this is your Korean souvenir moment.
+      </div>
+      <div class="step-photo-tip">
+        Tag us on Instagram @laurelstudio_kr — we love seeing your creations!
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 8 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">8</div>
+      <div class="step-titles">
+        <div class="step-title-en">Take It Home</div>
+        <div class="step-title-ko">마무리</div>
+      </div>
+      <div class="step-icon">🪭</div>
+    </div>
+    <div class="step-body">
+      <div class="step-desc">
+        Your fan is complete and it's all yours! Take it home as a beautiful reminder of your time in Seoul. Every time you see it, you'll remember the calm of this studio and the warmth of Korean culture.
+      </div>
+      <div class="step-tip">
+        Handle your fan gently until the ink is fully dry. We'll wrap it carefully for safe travel!
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-logo">Laurel <em>Studio</em></div>
+  <div class="footer-info">
+    3F, 7 World Cup buk-ro, Mapo-gu, Seoul<br>
+    Hongdae Station Exit 1 · 3 min walk<br><br>
+    <a href="https://wa.me/821051392696">WhatsApp</a> · 
+    <a href="https://www.instagram.com/laurelstudio_kr/">Instagram</a> · 
+    <a href="mailto:unehana0880@gmail.com">Email</a><br><br>
+    🌿 Thank you for creating with us
+  </div>
+</div>
+
+</body>
+</html>
